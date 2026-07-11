@@ -1,0 +1,12 @@
+{
+  "id": "loot_crypt_normal",
+  "guaranteed": [
+    { "pool": "GOLD", "min_qty": 120, "max_qty": 220, "drop_condition": "ALWAYS" }
+  ],
+  "entries": [
+    { "pool": "GOLD", "weight": 50, "min_qty": 40, "max_qty": 90, "drop_condition": "ALWAYS" },
+    { "pool": "GEAR", "ref_id": "gear_wpn_crypt_blade", "weight": 20, "min_qty": 1, "max_qty": 1, "drop_condition": "ALWAYS" },
+    { "pool": "HERO_SHARD", "ref_id": "shard_hero_sylvie", "weight": 12, "min_qty": 1, "max_qty": 3, "drop_condition": "BOSS" },
+    { "pool": "GEMS", "weight": 3, "min_qty": 2, "max_qty": 6, "drop_condition": "FIRST_CLEAR", "pity_group": "crypt_gems" }
+  ]
+}

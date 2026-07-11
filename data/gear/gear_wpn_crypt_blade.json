@@ -1,0 +1,12 @@
+{
+  "id": "gear_wpn_crypt_blade",
+  "name": "Crypt Blade",
+  "slot": "WEAPON",
+  "rarity": "RARE",
+  "main_stat_type": "atk",
+  "main_stat_base": 120.0,
+  "main_stat_growth": 14.0,
+  "possible_substats": ["crit_chance", "crit_dmg", "atk_speed", "hp"],
+  "set_id": "",
+  "sprite_path": ""
+}

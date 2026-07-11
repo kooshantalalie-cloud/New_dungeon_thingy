@@ -1,0 +1,11 @@
+{
+  "id": "enemy_lich_boss",
+  "name": "Morvath, the Bound Lich",
+  "archetype": "CASTER",
+  "element": "DARK",
+  "base_stats": { "hp": 14000, "atk": 540, "def": 160, "atk_speed": 0.8, "crit_chance": 0.10, "crit_dmg": 1.5, "ult_charge_rate": 1.0 },
+  "ability_ids": [],
+  "is_boss": true,
+  "boss_phases": [ { "hp_pct": 0.5, "on_enter": [ { "kind": "SUMMON", "ref_id": "enemy_undead_brute", "count": 2 } ] } ],
+  "sprite_path": ""
+}

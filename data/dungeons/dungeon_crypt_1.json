@@ -1,0 +1,12 @@
+{
+  "id": "dungeon_crypt_1",
+  "chapter_id": "chapter_crypt",
+  "stage_number": 1,
+  "difficulty": "NORMAL",
+  "room_count_min": 5,
+  "room_count_max": 7,
+  "recommended_power": 3000,
+  "energy_cost": 1,
+  "loot_table_id": "loot_crypt_normal",
+  "boss_loot_table_id": "loot_crypt_normal"
+}

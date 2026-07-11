@@ -1,0 +1,34 @@
+; Engine configuration file.
+; Dungeon Daddy — Idle Dungeon RPG (Godot 4)
+
+config_version=5
+
+[application]
+
+config/name="Dungeon Daddy"
+config/description="Offline-first idle dungeon RPG. See docs/ for the design bible."
+run/main_scene="res://ui/screens/boot/boot.tscn"
+config/features=PackedStringArray("4.4", "Mobile")
+config/icon="res://icon.svg"
+
+[autoload]
+
+EventBus="*res://autoload/event_bus.gd"
+TimeService="*res://autoload/time_service.gd"
+ContentDB="*res://autoload/content_db.gd"
+SaveManager="*res://autoload/save_manager.gd"
+PlayerData="*res://autoload/player_data.gd"
+EconomyService="*res://autoload/economy_service.gd"
+
+[display]
+
+window/size/viewport_width=720
+window/size/viewport_height=1280
+window/handheld/orientation=1
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+
+[rendering]
+
+renderer/rendering_method="mobile"
+renderer/rendering_method.mobile="mobile"

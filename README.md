@@ -1,8 +1,8 @@
-# Dungeon Keepers *(working title)* — Idle Dungeon RPG
+# Dungeon Daddy *(working title)* — Idle Dungeon RPG
 
 A commercially-viable, offline-first **Free-to-Play Android** idle dungeon RPG built solo in **Godot 4 (GDScript)**. Send a team of heroes into 2–3 minute auto-battle dungeons, collect loot, permanently power up your account, and return when your energy refills.
 
-> **Status: DESIGN PHASE.** Per the project brief, no engine code is written until the design documents below are reviewed and approved. This repo currently contains the full design blueprint only.
+> **Status: DESIGN APPROVED · Phase 0 (Foundations) in progress.** The full design blueprint lives in `docs/`; the engine skeleton (data pipeline, save system, autoload services, tests) is being built per the [roadmap](docs/09_ROADMAP.md). See [DEV_SETUP](docs/DEV_SETUP.md) to run it and [DECISIONS](docs/DECISIONS.md) for implementation ADRs.
 
 ## Design Documents (read in order)
 
@@ -29,5 +29,23 @@ A commercially-viable, offline-first **Free-to-Play Android** idle dungeon RPG b
 ## Tech at a glance
 - **Engine:** Godot 4 · **Language:** GDScript · **Platform:** Android · **Art:** simple 2D top-down · **Model:** offline-first F2P (online later).
 
+## Build & run
+Requires **Godot 4.4**. Open `project.godot` and press Play (the Boot screen runs a Phase 0 self-check), or run the tests headless:
+```bash
+./run_tests.sh          # or: GODOT=/path/to/godot ./run_tests.sh
+```
+Full instructions in [docs/DEV_SETUP.md](docs/DEV_SETUP.md).
+
+## Project layout (Phase 0)
+```
+autoload/            global services (EventBus, ContentDB, SaveManager, PlayerData, EconomyService, TimeService)
+scripts/config/      GameConfig — all tunable numbers & curves
+scripts/defs/        content schema classes (HeroDef, GearDef, DungeonDef, LootTableDef, …)
+scripts/save/        PlayerProfile, OwnedHero/OwnedGear, SaveIO, SaveMigrations
+data/**/*.json       authored content (heroes, enemies, abilities, gear, chapters, dungeons, loot)
+ui/screens/boot/     Phase 0 boot / self-check screen
+tests/               dependency-free test runner + suites
+```
+
 ---
-*Next step after approval:* Phase 0 of the [roadmap](docs/09_ROADMAP.md) — project skeleton, autoloads, save round-trip.
+*Current step:* Phase 0 of the [roadmap](docs/09_ROADMAP.md) — project skeleton, autoloads, data pipeline, save round-trip, tests. *Next:* Phase 1 — the core auto-battle combat loop.

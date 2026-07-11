@@ -1,0 +1,11 @@
+{
+  "id": "enemy_undead_brute",
+  "name": "Undead Brute",
+  "archetype": "BRUTE",
+  "element": "DARK",
+  "base_stats": { "hp": 3200, "atk": 320, "def": 120, "atk_speed": 0.7, "crit_chance": 0.05, "crit_dmg": 1.5, "ult_charge_rate": 0.8 },
+  "ability_ids": [],
+  "is_boss": false,
+  "boss_phases": [],
+  "sprite_path": ""
+}

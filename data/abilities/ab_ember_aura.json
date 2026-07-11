@@ -1,0 +1,8 @@
+{
+  "id": "ab_ember_aura",
+  "name": "Ember Aura",
+  "type": "PASSIVE",
+  "target": "ALLIES_ELEMENT",
+  "description": "Increases ATK of all Fire allies by 15%.",
+  "effects": [ { "kind": "BUFF", "stat_affected": "atk", "amount": 0.15, "duration": 0 } ]
+}

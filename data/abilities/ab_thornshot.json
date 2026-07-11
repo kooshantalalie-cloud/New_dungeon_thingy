@@ -1,0 +1,8 @@
+{
+  "id": "ab_thornshot",
+  "name": "Thornshot",
+  "type": "PASSIVE",
+  "target": "SELF",
+  "description": "Basic attacks have a 20% chance to strike twice.",
+  "effects": [ { "kind": "PROC", "chance": 0.20, "action": "double_attack" } ]
+}

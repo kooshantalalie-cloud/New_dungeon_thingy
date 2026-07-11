@@ -1,0 +1,8 @@
+{
+  "id": "ab_natures_wrath",
+  "name": "Nature's Wrath",
+  "type": "ULTIMATE",
+  "target": "ENEMY_LOWEST_HP",
+  "description": "Deal 480% ATK nature damage to the lowest-HP enemy.",
+  "effects": [ { "kind": "DAMAGE", "scaling": { "stat": "atk", "mult": 4.8 }, "duration": 0 } ]
+}

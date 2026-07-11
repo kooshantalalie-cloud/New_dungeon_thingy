@@ -1,0 +1,13 @@
+{
+  "id": "hero_ignis",
+  "name": "Ignis, the Ember Knight",
+  "rarity": "LEGENDARY",
+  "hero_class": "WARRIOR",
+  "element": "FIRE",
+  "base_stats": { "hp": 4200, "atk": 610, "def": 180, "atk_speed": 0.9, "crit_chance": 0.15, "crit_dmg": 1.5, "ult_charge_rate": 1.0 },
+  "growth_per_level": { "hp": 210, "atk": 34, "def": 9, "atk_speed": 0, "crit_chance": 0, "crit_dmg": 0, "ult_charge_rate": 0 },
+  "max_stars": 6,
+  "passive_id": "ab_ember_aura",
+  "ultimate_id": "ab_cinder_slash",
+  "sprite_path": ""
+}

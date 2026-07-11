@@ -1,0 +1,12 @@
+{
+  "id": "chapter_crypt",
+  "name": "The Crypt",
+  "biome": "crypt",
+  "order": 1,
+  "element_theme": "DARK",
+  "enemy_pool": ["enemy_undead_brute"],
+  "boss_id": "enemy_lich_boss",
+  "mini_boss_id": "enemy_undead_brute",
+  "idle_income_rate": 1.0,
+  "tileset_path": ""
+}

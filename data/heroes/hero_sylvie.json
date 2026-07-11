@@ -1,0 +1,13 @@
+{
+  "id": "hero_sylvie",
+  "name": "Sylvie, the Thornwarden",
+  "rarity": "RARE",
+  "hero_class": "RANGER",
+  "element": "NATURE",
+  "base_stats": { "hp": 2600, "atk": 720, "def": 90, "atk_speed": 1.2, "crit_chance": 0.20, "crit_dmg": 1.6, "ult_charge_rate": 1.1 },
+  "growth_per_level": { "hp": 120, "atk": 41, "def": 5, "atk_speed": 0, "crit_chance": 0, "crit_dmg": 0, "ult_charge_rate": 0 },
+  "max_stars": 4,
+  "passive_id": "ab_thornshot",
+  "ultimate_id": "ab_natures_wrath",
+  "sprite_path": ""
+}
