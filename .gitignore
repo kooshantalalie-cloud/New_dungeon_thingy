@@ -1,0 +1,28 @@
+# Godot 4 ------------------------------------------------------------
+# Import cache & generated files
+.godot/
+# Exported builds
+build/
+export/
+*.apk
+*.aab
+*.tmp
+
+# Godot editor/user data
+*.import
+!export_presets.cfg
+
+# OS / editor cruft ---------------------------------------------------
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/
+
+# Secrets / keystores (never commit signing keys or API keys) --------
+*.keystore
+*.jks
+keystore.cfg
+secrets.cfg
+export_credentials.cfg
