@@ -32,6 +32,35 @@ const GEAR_UPGRADE_GROWTH: float = 1.22
 # --- Per-run income (see docs/02_ECONOMY.md §4) ---
 const BASE_RUN_GOLD: int = 150
 
+# --- Combat (see docs/01_GAME_DESIGN.md §2) ---
+const TICKS_PER_SECOND: int = 10
+const MAX_ROOM_TICKS: int = 1200          # 120s safety cap per room (anti-stall)
+const ULT_GAIN_PER_ATTACK: float = 20.0   # 100 = full ult -> ~5 attacks base
+const STAR_STAT_BONUS: float = 0.06       # +6% stats per star above 1
+
+# --- Dungeon / enemy scaling ---
+const NORMAL_ROOM_ENEMY_MIN: int = 2
+const NORMAL_ROOM_ENEMY_MAX: int = 4
+const ENEMY_STAGE_SCALE: float = 0.10     # +10% enemy stats per stage number
+
+# Starter roster granted to a brand-new profile so the loop is playable now.
+# (Real onboarding / summons arrive in later phases.)
+const STARTER_HERO_IDS: Array = ["hero_ignis", "hero_sylvie"]
+
+
+static func difficulty_multiplier(difficulty: String) -> float:
+	match difficulty:
+		"HARD": return 1.6
+		"NIGHTMARE": return 2.5
+		_: return 1.0
+
+
+static func attack_interval_ticks(atk_speed: float) -> int:
+	# Ticks between basic attacks for a given attacks-per-second value.
+	if atk_speed <= 0.0:
+		return TICKS_PER_SECOND
+	return int(max(1.0, round(float(TICKS_PER_SECOND) / atk_speed)))
+
 
 static func hero_level_cost(level: int) -> int:
 	# Cost of the upgrade FROM `level` to `level + 1`.

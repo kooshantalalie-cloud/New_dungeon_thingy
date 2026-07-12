@@ -1,0 +1,23 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://combat_scene/unit_view.gd" id="1_uv"]
+
+[node name="UnitView" type="VBoxContainer"]
+custom_minimum_size = Vector2(96, 116)
+theme_override_constants/separation = 4
+script = ExtResource("1_uv")
+
+[node name="Body" type="ColorRect" parent="."]
+custom_minimum_size = Vector2(80, 80)
+color = Color(0.5, 0.5, 0.5, 1)
+
+[node name="HP" type="ProgressBar" parent="."]
+custom_minimum_size = Vector2(80, 10)
+max_value = 100.0
+value = 100.0
+show_percentage = false
+
+[node name="Name" type="Label" parent="."]
+text = "Unit"
+horizontal_alignment = 1
+autowrap_mode = 2

@@ -2,7 +2,7 @@
 
 A commercially-viable, offline-first **Free-to-Play Android** idle dungeon RPG built solo in **Godot 4 (GDScript)**. Send a team of heroes into 2–3 minute auto-battle dungeons, collect loot, permanently power up your account, and return when your energy refills.
 
-> **Status: DESIGN APPROVED · Phase 0 (Foundations) in progress.** The full design blueprint lives in `docs/`; the engine skeleton (data pipeline, save system, autoload services, tests) is being built per the [roadmap](docs/09_ROADMAP.md). See [DEV_SETUP](docs/DEV_SETUP.md) to run it and [DECISIONS](docs/DECISIONS.md) for implementation ADRs.
+> **Status: DESIGN APPROVED · Phase 1 (Core Combat Loop) playable.** The full design blueprint lives in `docs/`; the engine is being built per the [roadmap](docs/09_ROADMAP.md). You can now play a full run: **Boot → Battle Select → auto-battle → rewards**. See [DEV_SETUP](docs/DEV_SETUP.md) to run it and [DECISIONS](docs/DECISIONS.md) for implementation ADRs.
 
 ## Design Documents (read in order)
 
@@ -36,16 +36,20 @@ Requires **Godot 4.4**. Open `project.godot` and press Play (the Boot screen run
 ```
 Full instructions in [docs/DEV_SETUP.md](docs/DEV_SETUP.md).
 
-## Project layout (Phase 0)
+## Project layout
 ```
-autoload/            global services (EventBus, ContentDB, SaveManager, PlayerData, EconomyService, TimeService)
+autoload/            global services (EventBus, ContentDB, SaveManager, PlayerData, EconomyService, RunService, TimeService)
 scripts/config/      GameConfig — all tunable numbers & curves
 scripts/defs/        content schema classes (HeroDef, GearDef, DungeonDef, LootTableDef, …)
 scripts/save/        PlayerProfile, OwnedHero/OwnedGear, SaveIO, SaveMigrations
+scripts/combat/      deterministic sim: CombatResolver, CombatState, CombatUnit, AbilityRunner, DamageFormula, ElementTable
+scripts/dungeon/     DungeonBuilder (seeded rooms), LootRoller (weighted loot)
+scripts/util/        Rng (seeded, deterministic)
 data/**/*.json       authored content (heroes, enemies, abilities, gear, chapters, dungeons, loot)
-ui/screens/boot/     Phase 0 boot / self-check screen
-tests/               dependency-free test runner + suites
+combat_scene/        auto-battle visualizer (replays the resolved run)
+ui/screens/          boot, battle_select, victory
+tests/               dependency-free test runner + suites (content, save, economy, combat, dungeon, loot)
 ```
 
 ---
-*Current step:* Phase 0 of the [roadmap](docs/09_ROADMAP.md) — project skeleton, autoloads, data pipeline, save round-trip, tests. *Next:* Phase 1 — the core auto-battle combat loop.
+*Current step:* Phase 1 of the [roadmap](docs/09_ROADMAP.md) — the core auto-battle loop is playable end to end. *Next:* Phase 2 — progression & upgrades (hero leveling, equipment, inventory).

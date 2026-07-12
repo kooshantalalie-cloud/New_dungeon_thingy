@@ -26,9 +26,10 @@ func _load_or_create() -> void:
 	var p := SaveManager.load_profile()
 	if p == null:
 		profile = PlayerProfile.new_default(TimeService.now())
+		profile.grant_starter_team()
 		SaveManager.save_profile(profile)
 		EventBus.profile_created.emit()
-		print("[PlayerData] created new profile %s" % profile.player_id)
+		print("[PlayerData] created new profile %s with starter team" % profile.player_id)
 	else:
 		profile = p
 		var gained := profile.apply_energy_regen(TimeService.now())

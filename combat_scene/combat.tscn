@@ -1,0 +1,94 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://combat_scene/combat.gd" id="1_combat"]
+
+[node name="Combat" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_combat")
+
+[node name="BG" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.11, 0.10, 0.14, 1)
+
+[node name="Layout" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
+
+[node name="TopBar" type="HBoxContainer" parent="Layout"]
+layout_mode = 2
+
+[node name="RoomLabel" type="Label" parent="Layout/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Room 1"
+
+[node name="SpeedLabel" type="Label" parent="Layout/TopBar"]
+layout_mode = 2
+text = "x1"
+
+[node name="EnemyRow" type="HBoxContainer" parent="Layout"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 12
+
+[node name="Spacer" type="Control" parent="Layout"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="HeroRow" type="HBoxContainer" parent="Layout"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 12
+
+[node name="Controls" type="HBoxContainer" parent="Layout"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 8
+
+[node name="Speed1" type="Button" parent="Layout/Controls"]
+layout_mode = 2
+text = "x1"
+
+[node name="Speed2" type="Button" parent="Layout/Controls"]
+layout_mode = 2
+text = "x2"
+
+[node name="Speed3" type="Button" parent="Layout/Controls"]
+layout_mode = 2
+text = "x3"
+
+[node name="PauseBtn" type="Button" parent="Layout/Controls"]
+layout_mode = 2
+text = "Pause"
+
+[node name="SkipBtn" type="Button" parent="Layout/Controls"]
+layout_mode = 2
+text = "Skip"
+
+[node name="FX" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

@@ -19,6 +19,7 @@ ContentDB="*res://autoload/content_db.gd"
 SaveManager="*res://autoload/save_manager.gd"
 PlayerData="*res://autoload/player_data.gd"
 EconomyService="*res://autoload/economy_service.gd"
+RunService="*res://autoload/run_service.gd"
 
 [display]
 

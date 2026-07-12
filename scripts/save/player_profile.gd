@@ -18,6 +18,7 @@ var last_energy_regen_ts: int = 0
 var idle_last_claim_ts: int = 0
 var highest_chapter_cleared: int = 0
 var heroes: Array = []            # Array[OwnedHero]
+var formation: Array = []         # ordered team of OwnedHero.uid
 var inventory: Array = []         # Array[OwnedGear]
 var materials: Dictionary = {}    # item_id -> count (hero shards, xp potions, ...)
 var pity: Dictionary = {"gacha": 0}
@@ -53,6 +54,22 @@ static func _gen_id() -> String:
 	for i in range(32):
 		s += HEX[randi() % 16]
 	return s
+
+
+## Give a brand-new account its starter roster so the core loop is immediately
+## playable (real onboarding/summons come later). No-op if heroes already exist.
+func grant_starter_team() -> void:
+	if not heroes.is_empty():
+		return
+	formation = []
+	for def_id in GameConfig.STARTER_HERO_IDS:
+		var oh := OwnedHero.new()
+		oh.uid = _gen_id()
+		oh.def_id = def_id
+		oh.level = 1
+		oh.stars = 1
+		heroes.append(oh)
+		formation.append(oh.uid)
 
 
 # --- Currency -------------------------------------------------------------
@@ -132,6 +149,7 @@ func to_dict() -> Dictionary:
 		"idle_last_claim_ts": idle_last_claim_ts,
 		"highest_chapter_cleared": highest_chapter_cleared,
 		"heroes": hero_arr,
+		"formation": formation.duplicate(),
 		"inventory": gear_arr,
 		"materials": materials.duplicate(),
 		"pity": pity.duplicate(),
@@ -162,6 +180,7 @@ static func from_dict(d: Dictionary) -> PlayerProfile:
 	p.heroes = []
 	for hd in d.get("heroes", []):
 		p.heroes.append(OwnedHero.from_dict(hd))
+	p.formation = (d.get("formation", []) as Array).duplicate()
 	p.inventory = []
 	for gd in d.get("inventory", []):
 		p.inventory.append(OwnedGear.from_dict(gd))

@@ -6,6 +6,25 @@ every deviation is explained. Newest first.
 
 ---
 
+## ADR-0006 — CombatResolver is deterministic and produces a replayable log
+**Phase 1.** The fight is decided entirely by a pure static
+`CombatResolver.resolve(hero_units, rooms, abilities, seed)` that returns a
+`CombatResult` containing an ordered `event_log`. The on-screen battle
+(`combat_scene/`) only *replays* that log — it computes no outcome. Benefits:
+the sim is headless-testable, "Sweep"/skip is provably fair (result already
+computed), and a future server could re-validate a run from `(seed, roster)`.
+Like `GameConfig`, `CombatResolver` is a static `class_name` (not an autoload)
+for testability; `RunService` (autoload) orchestrates it with live game state.
+
+## ADR-0005 — Phase 1 grants currencies & shards; gear/chest granting is Phase 2
+**Phase 1.** `LootRoller` rolls the full loot table (including GEAR/CHEST
+entries), and the victory screen shows everything rolled, but
+`EconomyService.grant()` currently materializes only currencies (Gold/Gems/Dust)
+and material stacks (hero shards, XP). GEAR and CHEST rewards are intentionally
+no-ops until the inventory/loot-instantiation system lands in Phase 2, so a
+rolled "Crypt Blade" is displayed but not yet added to a bag that doesn't exist.
+No design change — just build order.
+
 ## ADR-0004 — Save encryption deferred; integrity signature shipped now
 **Phase 0.** Doc `07_SAVE_SYSTEM.md §2` specifies encrypted save files in
 release builds. For Phase 0 we ship **plain-JSON saves with a SHA-256 integrity

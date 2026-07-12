@@ -10,6 +10,9 @@ const TEST_SCRIPTS := [
 	"res://tests/test_content.gd",
 	"res://tests/test_save.gd",
 	"res://tests/test_economy.gd",
+	"res://tests/test_combat.gd",
+	"res://tests/test_dungeon.gd",
+	"res://tests/test_loot.gd",
 ]
 
 
