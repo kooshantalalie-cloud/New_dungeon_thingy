@@ -24,19 +24,32 @@ func _process(delta: float) -> void:
 
 func _load_or_create() -> void:
 	var p := SaveManager.load_profile()
-	if p == null:
-		profile = PlayerProfile.new_default(TimeService.now())
+	var is_new := p == null
+	if is_new:
+		p = PlayerProfile.new_default(TimeService.now())
+	profile = p
+
+	# Ensure the account always has its starter team. This covers brand-new
+	# profiles AND older saves created before starter heroes existed (backfill),
+	# so an empty roster can never soft-lock the player out of running dungeons.
+	var backfilled := false
+	if profile.heroes.is_empty():
 		profile.grant_starter_team()
+		backfilled = true
+
+	if is_new:
 		SaveManager.save_profile(profile)
 		EventBus.profile_created.emit()
 		print("[PlayerData] created new profile %s with starter team" % profile.player_id)
 	else:
-		profile = p
 		var gained := profile.apply_energy_regen(TimeService.now())
 		if gained > 0:
 			EventBus.energy_changed.emit(profile.current_energy)
+		if backfilled:
+			SaveManager.save_profile(profile)
+			print("[PlayerData] backfilled starter team into existing profile %s" % profile.player_id)
 		EventBus.profile_loaded.emit()
-		print("[PlayerData] loaded profile %s" % profile.player_id)
+		print("[PlayerData] loaded profile %s (%d heroes)" % [profile.player_id, profile.heroes.size()])
 
 
 ## Mark state changed; a save is flushed after the debounce window.
